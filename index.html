@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Hanoi Tower Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="site-header">
+      <div class="badge">3D Hanoi Tower</div>
+      <h1>3D Hanoi Tower Game</h1>
+      <p class="subtitle">
+        Click the top disk to select it, then click a target peg to move. Supports auto-solving, undo, move counter, and Web Audio API sound effects.
+      </p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="form-row">
+          <div class="field">
+            <label for="diskCount">Number of disks</label>
+            <div class="input-pair">
+              <input
+                id="diskCount"
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+              />
+              <input
+                id="diskCountNumber"
+                type="number"
+                min="1"
+                max="10"
+                value="5"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="resetBtn" type="button">Reset</button>
+          <button id="undoBtn" type="button">Undo</button>
+          <button id="soundBtn" type="button">Sound: Off</button>
+          <button id="autoBtn" class="primary" type="button">Auto Solve</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          Moves:
+          <strong id="moveCount">0</strong>
+        </div>
+        <div class="stat">
+          Min moves:
+          <strong id="minMove">31</strong>
+        </div>
+        <div class="stat">
+          Selected:
+          <strong id="selectedDisk">None</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-shell">
+      <div id="board" class="board" aria-label="Hanoi Tower Board">
+        <button class="tower" type="button" data-peg="A" aria-label="Tower A">
+          <div class="tower-stage">
+            <div class="peg"></div>
+            <div class="stack" data-peg="A"></div>
+          </div>
+          <div class="tower-label">A</div>
+        </button>
+
+        <button class="tower" type="button" data-peg="B" aria-label="Tower B">
+          <div class="tower-stage">
+            <div class="peg"></div>
+            <div class="stack" data-peg="B"></div>
+          </div>
+          <div class="tower-label">B</div>
+        </button>
+
+        <button class="tower" type="button" data-peg="C" aria-label="Tower C">
+          <div class="tower-stage">
+            <div class="peg"></div>
+            <div class="stack" data-peg="C"></div>
+          </div>
+          <div class="tower-label">C</div>
+        </button>
+      </div>
+    </section>
+
+    <p id="message" class="message normal">
+      Welcome to the game.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
